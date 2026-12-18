@@ -42,6 +42,11 @@ static ArrayList<pokemon>pokemones=new ArrayList<pokemon>();
         });
 
         jButton2.setText("boton para llorar");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jLabel2.setText("EXAMEN DE PROGRAMACION 1");
 
@@ -127,17 +132,28 @@ static ArrayList<pokemon>pokemones=new ArrayList<pokemon>();
               String tipo = JOptionPane.showInputDialog(null , "ingrese tipo");
               int nivel=Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el nivel"
                ));
-              int peso=Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el peso"
+              double peso=Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el peso"
                ));
               JOptionPane.showMessageDialog(null,"pokemon capturado ");
-              ArrayList<pokemon>temp(id, especie, apodo, tipo, nivel, peso);
+              pokemon temp = new pokemon (id, especie, apodo, tipo, nivel, peso);
+              //francamente no sirve pero que no se diga que no lo intente chau chicos muchas gracias a ambos por todo
               
+              pokemones.add(temp);
+              case 2:
+
+
+
        }
       
        }
        
        
     }//GEN-LAST:event_EXAMENActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // TODO add your handling code here:
+        System.out.println("pipipipi xd");
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -182,3 +198,6 @@ static ArrayList<pokemon>pokemones=new ArrayList<pokemon>();
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
+
+
+
