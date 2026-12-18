@@ -8,5 +8,5 @@
  * @author User
  */
 public class pokemon {
-    
+    private int
 }

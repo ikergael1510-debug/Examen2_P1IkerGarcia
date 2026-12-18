@@ -1,14 +1,15 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 
 /**
  *
  * @author User
  */
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
 public class NewJFrame extends javax.swing.JFrame {
-
+static ArrayList<pokemon>pokemones=new ArrayList<pokemon>();
     /**
      * Creates new form NewJFrame
      */
@@ -25,21 +26,118 @@ public class NewJFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        EXAMEN = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        EXAMEN.setText("Iniciar Examen");
+        EXAMEN.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EXAMENActionPerformed(evt);
+            }
+        });
+
+        jButton2.setText("boton para llorar");
+
+        jLabel2.setText("EXAMEN DE PROGRAMACION 1");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jButton2)
+                .addGap(24, 24, 24))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(182, 182, 182)
+                        .addComponent(jLabel1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(118, 118, 118)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addComponent(EXAMEN, javax.swing.GroupLayout.PREFERRED_SIZE, 158, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(98, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(46, 46, 46)
+                .addComponent(jLabel1)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                .addComponent(EXAMEN, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(35, 35, 35)
+                .addComponent(jButton2)
+                .addGap(32, 32, 32))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void EXAMENActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EXAMENActionPerformed
+       int filas= Integer.parseInt(JOptionPane.showInputDialog(null, "cuantas filas tendra la caja min 1 max 10"
+               ));
+       int columnas=Integer.parseInt(JOptionPane.showInputDialog(null, "cuantas columnas tendra la caja min 1 max 10"
+               ));
+       int [][] cajapokemon= new int [filas][columnas];
+       JOptionPane.showMessageDialog(null,"se creo la caja con "+filas+" "+columnas);
+       int op=1;
+       while(op!=0){
+           
+       
+       op = Integer.parseInt(JOptionPane.showInputDialog(null, "POKEMON \n"+
+       "1.capturar pokemon\n "
+     + "2. listar pokemon\n"+
+      "3. buscar pokemon\n"+
+      "4.Actualizar pokemon\n"+
+       "5.liberar pokemon CAJA\n"+
+       "6.depositar en la caja\n"+
+       "7. ver la caja \n "+
+       "0. salir \n"));
+       switch(op){
+           case 1: 
+              String id = JOptionPane.showInputDialog(null , "ingrese ID");
+              String especie =JOptionPane.showInputDialog(null , "ingrese Especie");
+              String apodo = JOptionPane.showInputDialog(null , "ingrese apodo");
+              String tipo = JOptionPane.showInputDialog(null , "ingrese tipo");
+              int nivel=Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el nivel"
+               ));
+              int peso=Integer.parseInt(JOptionPane.showInputDialog(null, "ingrese el peso"
+               ));
+              JOptionPane.showMessageDialog(null,"pokemon capturado ");
+              ArrayList<pokemon>temp(id, especie, apodo, tipo, nivel, peso);
+              
+       }
+      
+       }
+       
+       
+    }//GEN-LAST:event_EXAMENActionPerformed
 
     /**
      * @param args the command line arguments
@@ -77,5 +175,10 @@ public class NewJFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton EXAMEN;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
